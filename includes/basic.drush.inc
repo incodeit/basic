@@ -80,7 +80,13 @@ function drush_basic_install() {
   }
 
   $origin_path = $theme_handler->getTheme('basic')->getPath();
-  $temporary = \Drupal::config('system.file')->get('path.temporary');
+  $file_system = \Drupal::service('file_system');
+  if (method_exists($file_system, 'getTempDirectory')) {
+    $temporary = $file_system->getTempDirectory();
+  }
+  else {
+    $temporary = \Drupal::config('system.file')->get('path.temporary');
+  }
   $temp_path = $temporary . '/' . $machine_name;
   $destination_path = drush_basic_get_destination($machine_name);
 
