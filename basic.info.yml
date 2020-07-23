@@ -3,11 +3,11 @@ type: theme
 description: 'HTML5, SASS, Responsive grid starter theme.'
 package: Core
 core: 8.x
+core_version_requirement: ^8.8 || ^9
 
 libraries:
   - core/normalize
   - basic/global
-
 
 regions:
   header: Header
